@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasmukh Lal | Data Analyst Portfolio</title>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              850: '#0D0F2B',
+              900: '#07081C',
+            },
+            gold: {
+              400: '#FACC15',
+              500: '#FBBF24',
+              600: '#F59E0B',
+            },
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07081C;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 2px solid #FBBF24;
+      border-radius: 12px;
+      padding: 0.35rem 1.05rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    .nav-link.active {
+      color: #FBBF24;
+    }
+
+    .cert-filter-btn.active {
+      background-color: #FBBF24;
+      color: #07081C;
+      border-color: #FBBF24;
+    }
+
+    @keyframes chevronBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    .animate-chevron {
+      animation: chevronBounce 2s infinite;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .print-active,
+      .print-active * {
+        visibility: visible;
+      }
+      .print-active {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .modal-card {
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-navy-900 text-white antialiased selection:bg-gold-500 selection:text-navy-900">
+
+  <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <a href="#home" class="font-display font-extrabold text-2xl tracking-wider text-white hover:text-gold-500 transition-colors">
+        HL<span class="text-gold-500">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-7 lg:space-x-9 text-sm lg:text-base font-semibold tracking-wide">
+        <a href="#home" class="nav-link active text-white hover:text-gold-500 transition-colors">Home</a>
+        <a href="#about" class="nav-link text-white hover:text-gold-500 transition-colors">About Me</a>
+        <a href="#skill" class="nav-link text-white hover:text-gold-500 transition-colors">Skill</a>
+        <a href="#background" class="nav-link text-white hover:text-gold-500 transition-colors">Background</a>
+        <a href="#certifications" class="nav-link text-white hover:text-gold-500 transition-colors">Certifications</a>
+        <a href="#projects" class="nav-link text-white hover:text-gold-500 transition-colors">Projects</a>
+        <a href="#contact" class="nav-link text-white hover:text-gold-500 transition-colors">Contact</a>
+      </nav>
+
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-white hover:text-gold-500 focus:outline-none">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-850 border-b border-gold-500/30 px-6 py-5 space-y-4">
+      <a href="#home" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Home</a>
+      <a href="#about" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">About Me</a>
+      <a href="#skill" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Skill</a>
+      <a href="#background" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Background</a>
+      <a href="#certifications" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Certifications</a>
+      <a href="#projects" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Projects</a>
+      <a href="#contact" class="block text-base font-semibold text-white hover:text-gold-500 mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (#home) ==================== -->
+  <section id="home" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center my-auto">
+      
+      <!-- Left Column -->
+      <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div class="pill-badge text-sm sm:text-base md:text-lg mb-6 uppercase tracking-wider">
+          <span class="text-gold-500 font-bold">DATA ANALYST</span>
+          <span class="text-white font-semibold">PORTFOLIO</span>
+        </div>
+
+        <h1 class="font-display font-extrabold tracking-tight leading-[1.03] uppercase select-none">
+          <span class="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">HASMUKH</span>
+          <span class="block text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] text-gold-500 mt-1 lg:pl-20">LAL</span>
+        </h1>
+
+        <div class="mt-7 lg:pl-10 text-center lg:text-left">
+          <p class="text-lg sm:text-xl md:text-2xl font-normal text-white/95 leading-snug">
+            I help people finding <span class="text-gold-500 font-semibold">insights</span>
+            <span class="block lg:pl-24 mt-1">through <span class="text-gold-500 font-semibold">data</span></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Portrait -->
+      <div class="lg:col-span-5 flex justify-center items-center">
+        <div class="w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl flex items-center justify-center bg-gold-500">
+          <img src="hasmukh.png" alt="Hasmukh Lal - Data Analyst" class="w-full h-full object-cover scale-105" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="mt-12 flex justify-center">
+      <a href="#about" aria-label="Scroll to About Me" class="w-12 h-12 rounded-full bg-black/40 border border-white/15 flex items-center justify-center hover:border-gold-500 transition-colors animate-chevron">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 6L12 12L18 6" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M6 13L12 19L18 13" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT ME SECTION (#about) ==================== -->
+  <section id="about" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-12">
+      <div class="pill-badge text-lg sm:text-xl">
+        <span class="text-gold-500">About</span>
+        <span class="text-white">Me</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-5 text-center lg:text-right lg:pr-8">
+        <h2 class="font-display font-normal text-5xl sm:text-6xl xl:text-[4.25rem] leading-[1.12] tracking-tight">
+          <span class="block text-white">Hello,</span>
+          <span class="block text-white mt-1">I’m <span class="text-gold-500 font-semibold">Hasmukh!</span></span>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        <div class="space-y-4 text-base sm:text-lg md:text-[1.1rem] leading-relaxed text-white/95 font-normal">
+          <p>
+            Hi, I'm a <span class="text-gold-500 font-semibold">B.Tech Information Technology</span> student and an aspiring <span class="text-gold-500 font-semibold">Data Analyst</span> with a strong interest in data analytics, data visualization, and problem-solving.
+          </p>
+          <p>
+            I enjoy working with data to discover meaningful insights and turn raw information into useful decisions. I have been developing my skills in <span class="text-gold-500 font-semibold">Python, SQL, Excel, Power BI, and data analysis</span>.
+          </p>
+          <p>
+            Currently, I am working as a <span class="text-gold-500 font-bold">Vice Captain – Data Analyst at To-Let Globe</span>, where I coordinate the Data Analyst team, manage tasks, monitor performance, and contribute to analytics-based projects.
+          </p>
+          <p>
+            I am always eager to learn new technologies, improve my analytical thinking, and work on real-world projects that create value.
+          </p>
+          <p class="text-gold-500 font-bold">
+            My goal is to grow as a Data Analyst and use data-driven insights to solve real-world problems.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5 pt-4">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/hasmukh-lal-b8079028b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn Profile"
+             class="w-[52px] h-[52px] rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 hover:scale-105 transition-all">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/918949922644" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat on WhatsApp"
+             class="w-[52px] h-[52px] rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 hover:scale-105 transition-all">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+              <path d="M12 2C6.486 2 2 6.486 2 12c0 1.826.494 3.536 1.351 5.012L2 22l5.134-1.346A9.936 9.936 0 0 0 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2zm0 18c-1.565 0-3.025-.452-4.261-1.231l-.306-.193-3.168.831.845-3.088-.206-.321A7.956 7.956 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
+            </svg>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:Sutharhasmukh812@gmail.com" aria-label="Email" title="Send Email"
+             class="w-[52px] h-[52px] rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 hover:scale-105 transition-all">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </a>
+
+          <!-- Action Buttons -->
+          <a href="#projects" class="px-9 py-3 rounded-2xl border-2 border-white text-white font-semibold text-base underline underline-offset-4 hover:bg-white hover:text-navy-900 transition-all">
+            Projects
+          </a>
+
+          <button id="open-cv-btn" type="button" onclick="openModal('cvModal')" class="px-8 py-3 rounded-2xl border-2 border-gold-500 text-white font-semibold text-base underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all cursor-pointer">
+            Download CV
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. TECHNICAL SKILLS SECTION (#skill) ==================== -->
+  <section id="skill" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-14">
+      <div class="pill-badge text-lg sm:text-xl">
+        <span class="text-gold-500">Technical</span>
+        <span class="text-white">Skills</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 1. Programming Languages -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">01</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">Programming</span>
+            <span class="block text-white">Languages</span>
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-xl bg-navy-900 border border-gold-500/40 text-sm font-semibold text-white">SQL</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-navy-900 border border-gold-500/40 text-sm font-semibold text-white">Python</span>
+        </div>
+      </div>
+
+      <!-- 2. Data Analytics Tools & Databases -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">02</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">Data Analytics</span>
+            <span class="block text-white">Tools &amp; Databases</span>
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Advanced Excel</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">MySQL</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Microsoft SQL Server</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Jupyter Notebook</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Anaconda</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">VS Code</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Git &amp; GitHub</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Google Sheets</span>
+        </div>
+      </div>
+
+      <!-- 3. Data Visualization & Libraries -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">03</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">Data Visualization</span>
+            <span class="block text-white">&amp; Libraries</span>
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Microsoft Power BI</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">SAP Analytics Cloud</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Pandas</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">NumPy</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Matplotlib</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Seaborn</span>
+          <span class="px-3 py-1 rounded-xl bg-navy-900 border border-white/15 text-xs sm:text-sm font-medium text-white">Plotly</span>
+        </div>
+      </div>
+
+      <!-- 4. Data Analytics Methods -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">04</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">Data Analytics</span>
+            <span class="block text-white">Methods</span>
+          </h3>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-white/95">
+          <li>Exploratory Data Analysis (EDA)</li>
+          <li>Data Cleaning &amp; Preprocessing</li>
+          <li>Data Transformation</li>
+          <li>Statistical Analysis &amp; Descriptive Statistics</li>
+          <li>KPI &amp; Trend Analysis</li>
+          <li>Data Visualization &amp; Dashboard Development</li>
+          <li>Feature Engineering &amp; Correlation Analysis</li>
+          <li>Hypothesis Testing &amp; Data Interpretation</li>
+        </ul>
+      </div>
+
+      <!-- 5. SQL & Database Concepts -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">05</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">SQL &amp; Database</span>
+            <span class="block text-white">Concepts</span>
+          </h3>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-white/95">
+          <li>Joins (Inner, Left, Right, Full)</li>
+          <li>Subqueries</li>
+          <li>Common Table Expressions (CTEs)</li>
+          <li>Window Functions</li>
+          <li>Aggregate Functions</li>
+          <li>Database Management</li>
+          <li>Data Extraction &amp; Query Optimization</li>
+        </ul>
+      </div>
+
+      <!-- 6. AI & Machine Learning -->
+      <div class="bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-7 transition-all">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-base flex items-center justify-center shrink-0">06</div>
+          <h3 class="font-display font-bold text-xl leading-snug">
+            <span class="block text-gold-500">AI &amp; Machine</span>
+            <span class="block text-white">Learning</span>
+          </h3>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-white/95">
+          <li>Machine Learning Fundamentals</li>
+          <li>Regression &amp; Classification</li>
+          <li>Feature Selection</li>
+          <li>Predictive Analytics</li>
+          <li>Model Evaluation</li>
+          <li>Scikit-learn</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. EDUCATION & EXPERIENCE SECTION (#background) ==================== -->
+  <section id="background" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-14">
+      <div class="pill-badge text-lg sm:text-xl">
+        <span class="text-gold-500">Education &amp; Experience</span>
+        <span class="text-white">Background</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0">
+      <!-- Column 1: EDUCATION -->
+      <div class="lg:pr-10 lg:border-r lg:border-white/25">
+        <h3 class="font-display font-extrabold text-2xl text-gold-500 uppercase tracking-wide mb-8">EDUCATION</h3>
+        <div class="space-y-8">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">SU</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Sigma University, Vadodara</h4>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-sm sm:text-base">
+                <li>
+                  <span class="text-gold-500 font-semibold">B.Tech in Information Technology</span>
+                  <span class="text-white italic">(08/2023 – 08/2027)</span>
+                  <p class="text-slate-300 mt-1">CGPA: 9.44 (Till Semester 6)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">XII</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Uday Bal Vidhya Mandir Sen. Sec. School</h4>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-sm sm:text-base">
+                <li>
+                  <span class="text-gold-500 font-semibold">Senior Secondary (Class XII)</span>
+                  <span class="text-white italic">(2021 – 2022)</span>
+                  <p class="text-slate-300 mt-1">Pali, Rajasthan — Percentage: 78.00%</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">X</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Government Sen. Sec. School</h4>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-sm sm:text-base">
+                <li>
+                  <span class="text-gold-500 font-semibold">Secondary School (Class X)</span>
+                  <span class="text-white italic">(2019 – 2020)</span>
+                  <p class="text-slate-300 mt-1">Pali, Rajasthan — Percentage: 70.00%</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: EXPERIENCE -->
+      <div class="lg:pl-10">
+        <h3 class="font-display font-extrabold text-2xl text-gold-500 uppercase tracking-wide mb-8">EXPERIENCE</h3>
+        <div class="space-y-8">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">TLG</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Vice Captain – Data Analyst</h4>
+              <p class="text-sm sm:text-base text-white font-semibold mb-2">To-Let Globe <span class="text-slate-300 font-normal italic">| Oct 2026 – Present</span></p>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-300">
+                <li>Leading and coordinating the Data Analyst intern team.</li>
+                <li>Assigning tasks and monitoring daily work progress.</li>
+                <li>Tracking intern attendance, working hours, and performance.</li>
+                <li>Evaluating team members based on attendance, meeting participation, work quality, and target achievement.</li>
+                <li>Supporting the development of an automated Internship Analytics and Tracking System.</li>
+                <li>Preparing progress reports and sharing updates with the team Captain.</li>
+                <li>Helping team members improve their technical and analytical skills.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">ViF</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Vodafone Idea Foundation</h4>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-sm sm:text-base">
+                <li>
+                  <span class="text-gold-500 font-semibold">Data Analyst Intern</span>
+                  <span class="text-white italic">(Internship, Aug 2026 – Sep 2026)</span>
+                  <p class="text-slate-300 mt-1">Executed Seasonal Agriculture Performance Analysis using Python, Pandas, and data visualization libraries to evaluate yield and regional trends.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-1">CT</div>
+            <div>
+              <h4 class="text-lg font-bold text-gold-500">Codec Technologies Pvt. Ltd.</h4>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-sm sm:text-base">
+                <li>
+                  <span class="text-gold-500 font-semibold">Data Analytics Intern</span>
+                  <span class="text-white italic">(AICTE &amp; ICAC Approved, Jun 2025 – Aug 2025)</span>
+                  <p class="text-slate-300 mt-1">Completed 2-month Data Analytics internship program performing Exploratory Data Analysis (EDA) and structured reporting.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CERTIFICATIONS SECTION (#certifications) ==================== -->
+  <section id="certifications" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+      <div>
+        <div class="pill-badge text-lg sm:text-xl mb-2">
+          <span class="text-gold-500">Licenses &amp;</span>
+          <span class="text-white">Certifications</span>
+        </div>
+        <p class="text-sm text-slate-300 mt-2">Click "Show Credential &rarr;" on any card to open its official verification link directly.</p>
+      </div>
+
+      <!-- Issuer Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="certFilters">
+        <button type="button" data-filter="all" class="cert-filter-btn active px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold transition-all cursor-pointer">All (19)</button>
+        <button type="button" data-filter="Vodafone Idea Foundation" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">Vodafone Idea</button>
+        <button type="button" data-filter="Microsoft" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">Microsoft</button>
+        <button type="button" data-filter="OneRoadmap" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">OneRoadmap</button>
+        <button type="button" data-filter="HackerRank" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">HackerRank</button>
+        <button type="button" data-filter="IBM" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">IBM</button>
+        <button type="button" data-filter="Code Unnati" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">Code Unnati</button>
+        <button type="button" data-filter="Other" class="cert-filter-btn px-4 py-1.5 rounded-full border border-white/25 text-xs sm:text-sm font-semibold hover:border-gold-500 transition-all cursor-pointer">AI &amp; Internship</button>
+      </div>
+    </div>
+
+    <!-- Unique Certificates Grid -->
+    <div id="certificatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== 7. PROJECTS SECTION (#projects) ==================== -->
+  <section id="projects" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-14">
+      <div class="pill-badge text-lg sm:text-xl">
+        <span class="text-gold-500">Featured</span>
+        <span class="text-white">Projects</span>
+      </div>
+    </div>
+
+    <div class="space-y-20">
+
+      <!-- PROJECT 01: Global Superstore -->
+      <article class="bg-navy-850 border border-gold-500/25 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-4 sm:gap-6">
+          <span class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-none select-none">01</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl text-gold-500 uppercase tracking-tight leading-tight">
+            Global Superstore Sales Analysis &amp; Forecasting Dashboard
+          </h3>
+        </div>
+
+        <div class="w-full bg-navy-900 border-b border-white/10 overflow-hidden">
+          <img src="global.png" alt="Global Superstore Sales Analysis & Forecasting Dashboard" class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              An interactive BI dashboard built on historical retail data (2015–2018) analyzing
+              <span class="text-gold-500 font-bold">$2.26M revenue across 4,922 orders</span> and 793 customers (AOV: $459.48).
+              Features dynamic slicers for Year, Region, and Category; highlights
+              <span class="text-gold-500 font-bold">Consumer segment (50.76%)</span>, top US states (California &amp; New York), and Q4 seasonal peaks using
+              <span class="text-gold-500 font-bold">Power BI, DAX &amp; Data Modeling</span>.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <button type="button" onclick="openProjectImageModal('Global Superstore Sales Analysis Dashboard', 'Power BI, DAX & Data Modeling', 'Screenshot 2026-12-15 144227.png')" class="px-5 py-2.5 rounded-2xl border-2 border-gold-500 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all cursor-pointer">
+              Power BI Dashboard
+            </button>
+            <a href="https://github.com/hasmukh-123" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white/70 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:border-gold-500 hover:text-gold-500 transition-all">
+              GitHub Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 02: Amazon Product Insights -->
+      <article class="bg-navy-850 border border-gold-500/25 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-4 sm:gap-6">
+          <span class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-none select-none">02</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl text-gold-500 uppercase tracking-tight leading-tight">
+            Amazon Product Insights &amp; Sales Analysis Dashboard
+          </h3>
+        </div>
+
+        <div class="w-full bg-navy-900 border-b border-white/10 overflow-hidden">
+          <img src="amazon.png" alt="Amazon Product Insights & Sales Analysis Dashboard" class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              End-to-end exploratory data analysis cleaning and structuring
+              <span class="text-gold-500 font-bold">1,465 product listings across 9 categories</span> using
+              <span class="text-gold-500 font-bold">Excel Power Query &amp; PivotTables</span>.
+              Uncovered that Electronics leads (526 products),
+              <span class="text-gold-500 font-bold">~61% hold 4.0–4.49 ratings</span>, and most listings fall in the 40–60% discount and below ₹500 price bands.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a href="Hasmukh_Amazon_Sales.xlsx" download class="px-5 py-2.5 rounded-2xl border-2 border-gold-500 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all">
+              Excel Dashboard
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 03: KrishiRakshak AI -->
+      <article class="bg-navy-850 border border-gold-500/25 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-4 sm:gap-6">
+          <span class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-none select-none">03</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl text-gold-500 uppercase tracking-tight leading-tight">
+            KrishiRakshak AI — Smart Crop Disease Detection
+          </h3>
+        </div>
+
+        <div class="w-full bg-navy-900 border-b border-white/10 overflow-hidden">
+          <img src="krishi.png" alt="KrishiRakshak AI — Smart Crop Disease Detection" class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              An AI-powered plant disease detection &amp; smart farming tool featuring a 5-step automated pipeline with
+              <span class="text-gold-500 font-bold">90%+ accuracy (92% confidence on Tomato Early Blight)</span> and
+              <span class="text-gold-500 font-bold">&lt;5s instant results</span>.
+              Supports <span class="text-gold-500 font-bold">5 Indian languages</span> (Hindi, Gujarati, Marathi, Punjabi, English) with real-time medicine dosage schedules and a 14-day average recovery plan.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a href="KrishiRakshak-AI.pptx" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-white hover:text-navy-900 transition-all">
+              Full Deck / PPT
+            </a>
+            <a href="https://krishirakshak-ai-uj6a3uptaym6vtofhf4hyr.streamlit.app/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-gold-500 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all">
+              Live App Demo
+            </a>
+            <a href="https://github.com/hasmukh-123" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white/70 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:border-gold-500 hover:text-gold-500 transition-all">
+              GitHub Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 04: SkillMap -->
+      <article class="bg-navy-850 border border-gold-500/25 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-4 sm:gap-6">
+          <span class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-none select-none">04</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl text-gold-500 uppercase tracking-tight leading-tight">
+            SkillMap — College Skill &amp; Career Insight System
+          </h3>
+        </div>
+
+        <div class="w-full bg-navy-900 border-b border-white/10 overflow-hidden">
+          <img src="skillGap.png" alt="SkillMap — College Skill & Career Insight System" class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+              A Python data analytics pipeline evaluating student survey data to
+              <span class="text-gold-500 font-bold">identify technical skill gaps</span> across cohorts.
+              Uses <span class="text-gold-500 font-bold">Pandas, NumPy &amp; Matplotlib</span> to visualize skill distributions, track cohort progress, and generate data-driven career path recommendations.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-white hover:text-navy-900 transition-all">
+              Full Deck / PPT
+            </a>
+            <a href="https://github.com/hasmukh-123" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-gold-500 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all">
+              GitHub Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 05: Seasonal Agriculture Performance Analysis -->
+      <article class="bg-navy-850 border border-gold-500/25 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-5 border-b border-white/10 flex items-center gap-4 sm:gap-6">
+          <span class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-none select-none">05</span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl md:text-3xl text-gold-500 uppercase tracking-tight leading-tight">
+            Seasonal Agriculture Performance Analysis
+          </h3>
+        </div>
+
+        <div class="w-full bg-navy-900 border-b border-white/10 overflow-hidden">
+          <img src="seasonal.png" alt="Seasonal Agriculture Performance Analysis" class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed mb-3">
+              Analyzed <span class="text-gold-500 font-bold">4,000 farm records and 28 variables</span> across 3 seasons, 8 crops, and 8 states using
+              <span class="text-gold-500 font-bold">Python, Pandas, NumPy, Matplotlib, Seaborn &amp; Jupyter Notebook</span>.
+              Uncovered Kharif as the top season (avg yield <span class="text-gold-500 font-bold">5.63 tonnes/ha</span>, profit <span class="text-gold-500 font-bold">₹318.29M</span>),
+              Chilli as the top-profit crop (<span class="text-gold-500 font-bold">₹309.36M</span>), Sugarcane leading yield (46.64–46.94 tonnes/ha), and Maharashtra leading state profit (₹69.34M).
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a href="Seasonal_Agriculture_Performance_Analysis_Main.pptx" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-white hover:text-navy-900 transition-all">
+              Full Deck / PPT
+            </a>
+            <a href="Seasonal_Agriculture_Performance_Analysis_FIXED.html" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-gold-500 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:bg-gold-500 hover:text-navy-900 transition-all">
+              Notebook Report
+            </a>
+            <a href="https://github.com/hasmukh-123/Seasonal-Agriculture-Performance-Analysis" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-2xl border-2 border-white/70 text-white text-xs sm:text-sm font-semibold underline underline-offset-4 hover:border-gold-500 hover:text-gold-500 transition-all">
+              GitHub Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACT SECTION (#contact) ==================== -->
+  <section id="contact" class="py-24 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-14">
+      <div class="pill-badge text-lg sm:text-xl">
+        <span class="text-gold-500">Contact</span>
+        <span class="text-white">Info</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-8">
+      <div class="lg:col-span-6 space-y-8">
+        <!-- WhatsApp -->
+        <div class="flex items-center justify-center lg:justify-end gap-5 text-center lg:text-right">
+          <div>
+            <div class="text-lg font-semibold text-gold-500">Phone (Whatsapp)</div>
+            <a href="https://wa.me/918949922644" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 hover:text-gold-500 transition-colors">
+              +91 89499 22644
+            </a>
+          </div>
+          <a href="https://wa.me/918949922644" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+             class="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 transition-all shrink-0">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+              <path d="M12 2C6.486 2 2 6.486 2 12c0 1.826.494 3.536 1.351 5.012L2 22l5.134-1.346A9.936 9.936 0 0 0 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2zm0 18c-1.565 0-3.025-.452-4.261-1.231l-.306-.193-3.168.831.845-3.088-.206-.321A7.956 7.956 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div class="flex items-center justify-center lg:justify-end gap-5 text-center lg:text-right">
+          <div>
+            <div class="text-lg font-semibold text-gold-500">E-mail</div>
+            <a href="mailto:Sutharhasmukh812@gmail.com" class="text-white underline underline-offset-4 hover:text-gold-500 transition-colors">
+              Sutharhasmukh812@gmail.com
+            </a>
+          </div>
+          <a href="mailto:Sutharhasmukh812@gmail.com" aria-label="Email"
+             class="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 transition-all shrink-0">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="flex items-center justify-center lg:justify-end gap-5 text-center lg:text-right">
+          <div>
+            <div class="text-lg font-semibold text-gold-500">LinkedIn</div>
+            <a href="https://www.linkedin.com/in/hasmukh-lal-b8079028b" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 hover:text-gold-500 transition-colors">
+              linkedin.com/in/hasmukh-lal-b8079028b
+            </a>
+          </div>
+          <a href="https://www.linkedin.com/in/hasmukh-lal-b8079028b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+             class="w-14 h-14 rounded-full border-2 border-white flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 transition-all shrink-0">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 text-center lg:text-left lg:pl-8">
+        <h2 class="font-display font-semibold text-4xl sm:text-5xl xl:text-[3.75rem] leading-[1.18]">
+          Let’s <span class="text-gold-500">connect</span> and<br />
+          <span class="text-gold-500">work together</span>!
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 text-center text-sm text-slate-400">
+    &copy; 2026 Hasmukh Lal &bull; Vadodara, Gujarat &bull; Data Analyst Portfolio
+  </footer>
+
+  <!-- ==================== MODAL 1: ATS RESUME PREVIEW ==================== -->
+  <div id="cvModal" class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4" onclick="if(event.target===this) closeModal('cvModal')">
+    <div class="modal-card bg-white text-gray-900 max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-8 shadow-2xl">
+      <div class="no-print flex flex-wrap justify-between items-center gap-3 pb-4 mb-6 border-b border-gray-200">
+        <strong class="text-lg font-display text-navy-900">ATS-Friendly Resume Preview</strong>
+        <div class="flex flex-wrap gap-3">
+          <a href="hasmukh_lal_ats_resume.docx" download class="bg-gold-500 text-navy-900 px-4 py-2 rounded-lg font-bold text-sm hover:bg-gold-400 transition-colors">
+            Download .DOCX
+          </a>
+          <button type="button" onclick="printModal('cvModal')" class="bg-navy-900 text-gold-500 px-4 py-2 rounded-lg font-bold text-sm cursor-pointer">
+            Print / Save as PDF
+          </button>
+          <button type="button" onclick="closeModal('cvModal')" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-semibold text-sm cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-navy-900">HASMUKH LAL</h2>
+          <p class="font-semibold text-gray-800">Aspiring Data Analyst</p>
+          <p class="text-gray-600">
+            Vadodara, Gujarat | 8949922644 | Sutharhasmukh812@gmail.com | linkedin.com/in/hasmukh-lal-b8079028b | github.com/hasmukh-123
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Professional Summary</h3>
+          <p>
+            B.Tech Information Technology student at Sigma University (CGPA: 9.44) and aspiring Data Analyst with hands-on experience in Python, SQL, Power BI, and statistical data analysis. Proven ability to clean datasets, perform exploratory data analysis (EDA), and build interactive dashboards and data-driven solutions across academic and internship environments. Seeking Data Analyst opportunities to deliver actionable business insights.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Technical Skills</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Programming Languages:</strong> Python, SQL</li>
+            <li><strong>Analytical &amp; BI Tools:</strong> Power BI, Advanced Excel, SAP Analytics Cloud</li>
+            <li><strong>Databases:</strong> MySQL, SQL Server</li>
+            <li><strong>Libraries &amp; Frameworks:</strong> Pandas, NumPy, Matplotlib, Seaborn, Pillow</li>
+            <li><strong>Developer Tools:</strong> Jupyter Notebook, VS Code, Git, GitHub</li>
+            <li><strong>Core Competencies:</strong> Data Cleaning, Exploratory Data Analysis (EDA), Data Visualization, Statistical Analysis, Reporting</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Experience</h3>
+          <div class="space-y-3">
+            <div>
+              <p class="font-bold text-navy-900">Data Analyst Intern — To-Let Globe <span class="font-normal text-gray-600">| Oct 2026 – Present</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Analyze operational and property datasets to uncover trends, track key metrics, and support data-driven business decisions.</li>
+                <li>Prepare structured analytical reports and visual dashboards to streamline team performance and operational workflows.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-navy-900">Data Analyst Intern — Vodafone Idea Foundation <span class="font-normal text-gray-600">| Aug 2026 – Sep 2026</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Executed Seasonal Agriculture Performance Analysis using Python, Pandas, and data visualization libraries to evaluate yield and regional trends.</li>
+                <li>Cleaned and transformed raw agricultural datasets to generate clear visual insights supporting program evaluation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Projects</h3>
+          <div class="space-y-3">
+            <div>
+              <p class="font-bold text-navy-900">Global Superstore Sales Analysis &amp; Forecasting Dashboard <span class="font-normal text-gray-600">— Power BI, DAX, Data Modeling</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Analyzed $2.26M in total revenue across 4,922 unique orders and 793 customers (AOV: $459.48) from 2015–2018 retail data.</li>
+                <li>Added dynamic slicers for Year, Region, and Category; identified Technology as top category, Consumer segment at 50.76% revenue, California/New York leadership, and Q4 seasonal peaks.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-navy-900">Amazon Product Insights &amp; Sales Analysis Dashboard <span class="font-normal text-gray-600">— Microsoft Excel, Power Query, PivotTables</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Cleaned 1,465 product records across 9 categories using Power Query and created custom bands for Selling Price, Discount %, and Customer Ratings.</li>
+                <li>Found Electronics leads (526 products), 900 (~61%) rated 4.0–4.49, and visualized Top 10 Most Reviewed Products and category ratings on one Excel dashboard.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-navy-900">KrishiRakshak AI — Smart Crop Disease Detection System <span class="font-normal text-gray-600">— Python, AI, Pillow, JSON</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Built an AI-based web application to detect crop diseases from leaf images, achieving 92% classification accuracy.</li>
+                <li>Delivered multilingual support across 5 languages (Hindi, Gujarati, Marathi, Punjabi, and English) with an average analysis response time under 10 seconds per image.</li>
+                <li>Designed a treatment recommendation module providing medicine details, dosage, and spray schedules, alongside a JSON-based diagnostic report history feature.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-navy-900">SkillMap — College Skill &amp; Career Insight System <span class="font-normal text-gray-600">— Python, Pandas, Matplotlib</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Developed a Python data analysis pipeline to evaluate student survey data and identify technical skill gaps.</li>
+                <li>Created data visualizations using Matplotlib to highlight skill distributions and generated data-driven career path recommendations.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-navy-900">Seasonal Agriculture Performance Analysis <span class="font-normal text-gray-600">— Python, Pandas, NumPy, Matplotlib, Seaborn</span></p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li>Analyzed 4,000 farm records and 28 variables across 3 seasons, 8 crops, and 8 states.</li>
+                <li>Identified Kharif as top season (avg yield 5.63 tonnes/ha, profit ₹318.29M), Chilli as top-profit crop (₹309.36M), Sugarcane leading yield, and Maharashtra leading state profit (₹69.34M).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Education</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>B.Tech in Information Technology — Sigma University, Vadodara, Gujarat</strong> | 08/2023 – 08/2027 (CGPA: 9.44 Till Semester 6)</li>
+            <li><strong>Senior Secondary (Class XII) — Uday Bal Vidhya Mandir Sen. Sec. School, Pali, Rajasthan</strong> | 2021 – 2022 (Percentage: 78.00%)</li>
+            <li><strong>Secondary School (Class X) — Government Sen. Sec. School, Pali, Rajasthan</strong> | 2019 – 2020 (Percentage: 70.00%)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Certifications &amp; Training</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>SQL (Gold Badge – Basics &amp; Intermediate) &amp; Python Basics — HackerRank</li>
+            <li>Python for Data Science &amp; Data Analysis Using Python — IBM</li>
+            <li>Code Unnati Program (Foundation &amp; Advance Courses) — Edunet Foundation (Python, Data Analysis, AI/ML, Deep Learning, Edge Computing, SAP Analytics Cloud, SAP BTP)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-navy-900 uppercase border-b-2 border-navy-900 pb-1 mb-2">Languages</h3>
+          <p>Hindi, English</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: IMAGE PREVIEW (CERTIFICATES & DASHBOARDS) ==================== -->
+  <div id="certImageModal" class="hidden fixed inset-0 z-50 bg-black/85 items-center justify-center p-4" onclick="if(event.target===this) closeModal('certImageModal')">
+    <div class="modal-card bg-white text-gray-900 max-w-4xl w-full max-h-[92vh] overflow-y-auto rounded-2xl p-6 shadow-2xl">
+      <div class="no-print flex justify-between items-center pb-4 mb-4 border-b border-gray-200">
+        <div>
+          <h3 id="modalCertTitle" class="font-display font-bold text-lg text-navy-900">Preview</h3>
+          <p id="modalCertSubtitle" class="text-xs text-gray-500">Details</p>
+        </div>
+        <button type="button" onclick="closeModal('certImageModal')" class="bg-gray-200 text-gray-800 px-4 py-1.5 rounded-lg font-semibold text-sm cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div class="flex justify-center">
+        <img id="modalCertImg" src="" alt="Preview Image" class="max-h-[75vh] w-auto rounded-lg border border-gray-200 shadow-md object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 19 Unique Verified Credentials
+    const certificatesData = [
+      {
+        id: 'vif-dataviz',
+        title: 'Data Visualization',
+        issuer: 'Vodafone Idea Foundation',
+        category: 'Vodafone Idea Foundation',
+        badge: 'ViF',
+        issued: 'Aug 2026',
+        credentialId: 'VFLMS26_160871 (Course 301)',
+        verifyUrl: 'https://voisfortech.com/certificate-verification/VFLMS26_160871/301',
+        skills: ['Matplotlib', 'Data Visualization'],
+      },
+      {
+        id: 'learndepth-ai',
+        title: 'Certificate of Participation in AI',
+        issuer: 'Learn Depth™',
+        category: 'Other',
+        badge: 'LD',
+        issued: 'Aug 2026',
+        credentialId: '2c6a0951-687d-4888-a9e1-02b3af805e58',
+        verifyUrl: 'https://unstop.com/certificate-preview/2c6a0951-687d-4888-a9e1-02b3af805e58',
+        skills: ['Artificial Intelligence', 'Machine Learning'],
+      },
+      {
+        id: 'vif-python-blocks',
+        title: 'Building Block of Python',
+        issuer: 'Vodafone Idea Foundation',
+        category: 'Vodafone Idea Foundation',
+        badge: 'ViF',
+        issued: 'Aug 2026',
+        credentialId: 'VFLMS26_160871 (Course 295)',
+        verifyUrl: 'https://voisfortech.com/certificate-verification/VFLMS26_160871/295',
+        skills: ['Python (Programming Language)'],
+      },
+      {
+        id: 'vif-python-basics',
+        title: 'Getting Started with Basics of Python',
+        issuer: 'Vodafone Idea Foundation',
+        category: 'Vodafone Idea Foundation',
+        badge: 'ViF',
+        issued: 'Aug 2026',
+        credentialId: 'VFLMS26_160871 (Course 294)',
+        verifyUrl: 'https://voisfortech.com/certificate-verification/VFLMS26_160871/294',
+        skills: ['Python (Programming Language)'],
+      },
+      {
+        id: 'vif-python-env',
+        title: 'Getting Started with Python Environment Installations',
+        issuer: 'Vodafone Idea Foundation',
+        category: 'Vodafone Idea Foundation',
+        badge: 'ViF',
+        issued: 'Aug 2026',
+        credentialId: 'VFLMS26_160871 (Course 293)',
+        verifyUrl: 'https://voisfortech.com/certificate-verification/VFLMS26_160871/293',
+        skills: ['Anaconda', 'Python Environment'],
+      },
+      {
+        id: 'cu-emerging-tech',
+        title: 'Training on Emerging Technologies (AI & ML, Deep Learning, Edge Computing, SAP Analytics Cloud & SAP ABAP on BTP)',
+        issuer: 'Code Unnati',
+        category: 'Code Unnati',
+        badge: 'CU',
+        issued: '2026',
+        credentialId: 'CU26_27408',
+        verifyUrl: 'https://codeunnati.edunetfoundation.com/verify-certificate26/CU26_27408',
+        skills: ['Edge Computing', 'SAP Analytics Cloud', 'AI & ML', 'Deep Learning', 'SAP BTP'],
+      },
+      {
+        id: 'ms-powerbi',
+        title: 'Create Dashboards in Power BI',
+        issuer: 'Microsoft',
+        category: 'Microsoft',
+        badge: 'MS',
+        issued: 'Dec 13, 2025',
+        credentialId: 'Microsoft Learn Achievement',
+        localImage: 'CDP.jpg',
+        skills: ['Microsoft Power BI', 'Dashboard Design'],
+      },
+      {
+        id: 'oneroadmap-excel',
+        title: 'Excel Certification',
+        issuer: 'OneRoadmap',
+        category: 'OneRoadmap',
+        badge: '1R',
+        issued: 'Sep 2025',
+        credentialId: 'CERT-D63DF67D',
+        verifyUrl: 'https://www.oneroadmap.io/skills/excel/certificate/CERT-D63DF67D',
+        skills: ['Microsoft Excel'],
+      },
+      {
+        id: 'oneroadmap-sql',
+        title: 'SQL Certification',
+        issuer: 'OneRoadmap',
+        category: 'OneRoadmap',
+        badge: '1R',
+        issued: 'Sep 2025',
+        credentialId: 'CERT-6387E29F',
+        verifyUrl: 'https://www.oneroadmap.io/skills/sql/certificate/CERT-6387E29F',
+        skills: ['SQL'],
+      },
+      {
+        id: 'oneroadmap-python',
+        title: 'Python Certification',
+        issuer: 'OneRoadmap',
+        category: 'OneRoadmap',
+        badge: '1R',
+        issued: 'Sep 2025',
+        credentialId: 'CERT-35FDC538',
+        verifyUrl: 'https://www.oneroadmap.io/skills/python/certificate/CERT-35FDC538',
+        skills: ['Python (Programming Language)'],
+      },
+      {
+        id: 'oneroadmap-da',
+        title: 'Data Analyst Certification',
+        issuer: 'OneRoadmap',
+        category: 'OneRoadmap',
+        badge: '1R',
+        issued: 'Sep 2025',
+        credentialId: 'CERT-372A9E50',
+        verifyUrl: 'https://www.oneroadmap.io/skills/da/certificate/CERT-372A9E50',
+        skills: ['Data Analysis', 'SQL', 'Analytics'],
+      },
+      {
+        id: 'codec-intern',
+        title: 'Data Analytics Internship Certificate (AICTE & ICAC Approved)',
+        issuer: 'Codec Technologies Pvt. Ltd.',
+        category: 'Other',
+        badge: 'CT',
+        issued: 'Aug 21, 2025',
+        credentialId: 'E19E86-0116588288923',
+        localImage: 'codec.jpg',
+        skills: ['Data Analysis', 'Exploratory Data Analysis', 'Analytics'],
+      },
+      {
+        id: 'techzonce-excel-ai',
+        title: 'From Excel to AI Fundamental',
+        issuer: 'Techzonce IT Solution LLP',
+        category: 'Other',
+        badge: 'TZ',
+        issued: 'Aug 2025',
+        credentialId: '02MCPY5W',
+        verifyUrl: 'https://photos.google.com/share/AF1QipMkXSGDH1GoC3DTgv1wd1lobRvT1Icc_YSQpRP91I8qIHdnDm_mH-41wgXt8p4N9A?key=aWJKVUJVRDBvS0lrS0lMd3E4d1JPcEh1ZEFTbkFB&pli=1',
+        skills: ['Excel', 'AI Fundamentals'],
+      },
+      {
+        id: 'ms-discover-da',
+        title: 'Discover Data Analysis',
+        issuer: 'Microsoft',
+        category: 'Microsoft',
+        badge: 'MS',
+        issued: 'Jun 11, 2025',
+        credentialId: 'Microsoft Learn Achievement',
+        localImage: 'Dda.jpg',
+        skills: ['Data Analysis'],
+      },
+      {
+        id: 'ibm-da-python',
+        title: 'Data Analysis Using Python',
+        issuer: 'IBM',
+        category: 'IBM',
+        badge: 'IBM',
+        issued: 'Jun 2025',
+        credentialId: 'Credly Verified Badge',
+        verifyUrl: 'https://www.credly.com/badges/9bbcf071-86fc-404e-b6c1-fd9438b2dde6/linked_in_profile',
+        skills: ['Python', 'Data Analysis', 'Pandas'],
+      },
+      {
+        id: 'hr-sql-basic',
+        title: 'SQL (Basic)',
+        issuer: 'HackerRank',
+        category: 'HackerRank',
+        badge: 'HR',
+        issued: 'May 2025',
+        credentialId: '5EBBE4842E91',
+        verifyUrl: 'https://www.hackerrank.com/certificates/5ebbe4842e91',
+        skills: ['MySQL', 'SQL'],
+      },
+      {
+        id: 'cu-python-ai',
+        title: 'Python Programming, Data Analysis with Python, AI and SAP Conversational AI Chatbot',
+        issuer: 'Code Unnati',
+        category: 'Code Unnati',
+        badge: 'CU',
+        issued: '2025',
+        credentialId: 'CU25_27408',
+        verifyUrl: 'https://codeunnati.edunetfoundation.com/verify-certificate/CU25_27408',
+        skills: ['Python', 'Data Analysis', 'AI', 'SAP Conversational AI'],
+      },
+      {
+        id: 'hr-sql-inter',
+        title: 'SQL (Intermediate)',
+        issuer: 'HackerRank',
+        category: 'HackerRank',
+        badge: 'HR',
+        issued: 'Mar 2025',
+        credentialId: '2E9CA700504F',
+        verifyUrl: 'https://www.hackerrank.com/certificates/2e9ca700504f',
+        skills: ['MySQL', 'SQL'],
+      },
+      {
+        id: 'ibm-py-ds',
+        title: 'Python for Data Science',
+        issuer: 'IBM',
+        category: 'IBM',
+        badge: 'IBM',
+        issued: 'Apr 2024',
+        credentialId: 'PY0101EN',
+        verifyUrl: 'https://www.credly.com/badges/dc5abe69-9d02-4d1e-bb5d-b6825a904fe2/linked_in_profile',
+        skills: ['Python', 'Data Science'],
+      },
+    ];
+
+    function renderCertificates(filter = 'all') {
+      const grid = document.getElementById('certificatesGrid');
+      const filtered = filter === 'all'
+        ? certificatesData
+        : certificatesData.filter((c) => c.category === filter);
+
+      grid.innerHTML = filtered
+        .map((cert) => {
+          const actionButton = cert.verifyUrl
+            ? `<a href="${cert.verifyUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline underline-offset-4 group-hover:text-gold-500 transition-colors">
+                 Show Credential &nearr;
+               </a>`
+            : `<button type="button" onclick="openLocalCertModal('${cert.id}')"
+                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline underline-offset-4 group-hover:text-gold-500 transition-colors cursor-pointer">
+                 Show Credential &rarr;
+               </button>`;
+
+          return `
+            <div class="group bg-navy-850 border border-gold-500/30 hover:border-gold-500 rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-gold-500 text-navy-900 font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                      ${cert.badge}
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-gold-500">${cert.issuer}</div>
+                      <div class="text-xs text-slate-400">Issued ${cert.issued}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-gold-400 transition-colors leading-snug mb-2">
+                  ${cert.title}
+                </h3>
+
+                <p class="text-xs font-mono text-slate-400 mb-4 truncate">
+                  ID: ${cert.credentialId}
+                </p>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${cert.skills
+                    .map((s) => `<span class="text-[11px] font-semibold text-gold-400 border border-gold-500/35 px-2.5 py-0.5 rounded-full">${s}</span>`)
+                    .join('')}
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                  ${actionButton}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openLocalCertModal(certId) {
+      const cert = certificatesData.find((c) => c.id === certId);
+      if (!cert || !cert.localImage) return;
+
+      document.getElementById('modalCertTitle').textContent = cert.title;
+      document.getElementById('modalCertSubtitle').textContent = `${cert.issuer} • Issued ${cert.issued}`;
+      document.getElementById('modalCertImg').src = cert.localImage;
+      openModal('certImageModal');
+    }
+
+    function openProjectImageModal(title, subtitle, imagePath) {
+      document.getElementById('modalCertTitle').textContent = title;
+      document.getElementById('modalCertSubtitle').textContent = subtitle;
+      document.getElementById('modalCertImg').src = imagePath;
+      openModal('certImageModal');
+    }
+
+    // Category Filter Listeners
+    document.querySelectorAll('.cert-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cert-filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCertificates(btn.dataset.filter);
+      });
+    });
+
+    // Modal Helper Functions
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex', 'print-active');
+    }
+
+    function printModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('print-active');
+      window.print();
+      el.classList.remove('print-active');
+    }
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll Spy Navigation
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 160) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // Initial Render
+    renderCertificates('all');
+  </script>
+</body>
+</html>
